@@ -230,7 +230,7 @@ function render(){
        '<button class="'+(VIEW==='result'?'on':'')+'" onclick="VIEW=\'result\';render()">상담 결과</button></div>';
     if(VIEW==='result'){ app.innerHTML=h.replace(esc(DATA.name)+' 학생 성적표',esc(DATA.name)+' 학생 원서 상담 결과')+resultView(); window.scrollTo(0,0); return; }
     if(VIEW==='consult'||VIEW==='card'){ app.innerHTML=h+(VIEW==='card'?cardForm():consultForm()); bindConsult(); window.scrollTo(0,0); return; }
-  } else if(DATA.key){
+  } else if(DATA.key&&DATA.consult){   // 설정 B4가 '열기'일 때만 서버가 consult를 보냄
     h+='<div class="seg"><button class="'+(VIEW!=='card'?'on':'')+'" onclick="VIEW=\'report\';render()">성적표</button>'+
        '<button class="'+(VIEW==='card'?'on':'')+'" onclick="VIEW=\'card\';render()">상담카드</button></div>';
     if(VIEW==='card'){ app.innerHTML=h.replace(' 학생 성적표',' 학생 상담카드')+cardForm(); bindConsult(); window.scrollTo(0,0); return; }
